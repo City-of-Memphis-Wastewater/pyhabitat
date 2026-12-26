@@ -5,7 +5,7 @@ import sys
 import subprocess
 from pathlib import Path
 import shutil
-from typing import Optional
+from typing import Optional, Union
 import logging
 logger = logging.getLogger(__name__)
 # On Windows, we need the msvcrt module for non-blocking I/O
@@ -255,7 +255,9 @@ def send_file_path_to_windows_explorer_on_wsl(path: str | Path)->None:
             explorer_cmd = str(possible_explorer)
     subprocess.Popen([explorer_cmd, win_path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
-def show_system_explorer(path: str | Path = None) -> None: 
+def show_system_explorer(
+    path: Optional[Union[str, Path]] = None,
+) -> None:
     """
     Opens the system file explorer (File Explorer, Finder, or Nautilus/etc.)
     to the directory containing the exported reports.
