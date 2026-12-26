@@ -6,6 +6,12 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [1.3.17] - 2026-12-26 
+### Changed:
+- Update signature of show_system_explorer(), with path arg.
+
+---
+
 ## [1.3.16] - 2026-09-25 
 ### Changed:
 - Gaurd kivy web launch more aggressively.
