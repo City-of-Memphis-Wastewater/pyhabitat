@@ -64,6 +64,12 @@ build = [
     "setuptools>=61.0.0",
     "wheel",
 ]
+dev = [
+    "black>=23.3.0",
+    "flake8>=3.9.2",
+    "isort>=5.11.5",
+    "pyright>=1.1.414",
+]
 
 [project.optional-dependencies]
 dev = [

@@ -1,25 +1,20 @@
 # src/pyhabitat/webcheck.py
 from __future__ import annotations
-import os
-import webbrowser
-import shutil
-import logging
 
-from .environment import (
-    on_termux,
-    on_linux,
-    on_windows,
-    on_macos,
-    on_wsl,
-)
+import logging
+import os
+import shutil
+import webbrowser
 
 from .adapters.kivy import is_android_kivy_activity_active
+from .environment import on_linux, on_macos, on_termux, on_windows, on_wsl
 
 logger = logging.getLogger(__name__)
 
 __all__ = [
-    'web_browser_is_available',
+    "web_browser_is_available",
 ]
+
 
 def web_browser_is_available() -> bool:
     """Check if a web browser can be launched in the current environment."""

@@ -1,5 +1,6 @@
 # pyhabitat/_compat.py
 from __future__ import annotations
+
 import sys
 from functools import lru_cache, wraps
 

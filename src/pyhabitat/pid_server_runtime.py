@@ -1,21 +1,18 @@
 # src/pyhabitat/server_runtime.py
 from __future__ import annotations
+
+import json
+import os
 import subprocess
 import sys
-import json
 from pathlib import Path
-import os
 
 PID_FILE = Path.home() / ".cache/pyhabitat/servedirs.json"
 
 
 def write_state(pid: int, port: int, path: str):
     PID_FILE.parent.mkdir(parents=True, exist_ok=True)
-    PID_FILE.write_text(json.dumps({
-        "pid": pid,
-        "port": port,
-        "path": path
-    }))
+    PID_FILE.write_text(json.dumps({"pid": pid, "port": port, "path": path}))
 
 
 def read_state():

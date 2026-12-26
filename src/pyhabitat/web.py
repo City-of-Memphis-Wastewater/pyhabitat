@@ -33,38 +33,37 @@ import os
 import shutil
 import socket
 import subprocess
+import sys
 import threading
 import time
+import urllib.error
 import urllib.request
 import webbrowser
-import urllib.error
-from urllib.parse import urlparse, quote
-import sys
 from pathlib import Path
 from typing import Optional
+from urllib.parse import quote, urlparse
 
-from .environment import on_wsl, on_termux, on_linux
+from .environment import on_linux, on_termux, on_wsl
 
 logger = logging.getLogger(__name__)
 
 __all__ = [
-    'launch_browser_after_http_poll',
-    'launch_browser_now',
-    'find_open_port',
-    'browse_directory',
-    'serve_file',
-    'serve_directory',
-    'shutdown_server',
-    'wait_for_server_shutdown',
+    "launch_browser_after_http_poll",
+    "launch_browser_now",
+    "find_open_port",
+    "browse_directory",
+    "serve_file",
+    "serve_directory",
+    "shutdown_server",
+    "wait_for_server_shutdown",
 ]
+
 
 # ----------------------------------------------------------------------
 # Port utilities
 # ----------------------------------------------------------------------
 def find_open_port(
-    start_port: int = 0,
-    host: str = "127.0.0.1",
-    max_attempts: int = 100
+    start_port: int = 0, host: str = "127.0.0.1", max_attempts: int = 100
 ) -> int:
     """
     Return an available TCP port, searching upward defensively if contested.
@@ -78,7 +77,7 @@ def find_open_port(
             sock.bind((host, 0))
             return sock.getsockname()[1]
 
-    #while True:
+    # while True:
     for attempt in range(max_attempts):
         port = start_port + attempt
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
@@ -87,12 +86,15 @@ def find_open_port(
                 return port
             except OSError:
                 continue
-    raise RuntimeError(f"Could not find an open port starting from {start_port} within {max_attempts} tries.")
+    raise RuntimeError(
+        f"Could not find an open port starting from {start_port} within {max_attempts} tries."
+    )
 
 
 # ----------------------------------------------------------------------
 # HTTP readiness
 # ----------------------------------------------------------------------
+
 
 def wait_until_http_ready(
     url: str,
@@ -121,7 +123,6 @@ def wait_until_http_ready(
             # Server answered.
             return True
 
-
         except (
             urllib.error.URLError,
             TimeoutError,
@@ -135,6 +136,7 @@ def wait_until_http_ready(
 # -----------------
 # Browser launching
 # -----------------
+
 
 def _prepare_url(url: str) -> str:
     """
@@ -184,6 +186,7 @@ def _prepare_url(url: str) -> str:
     # Last resort: assume HTTPS.
     return f"https://{url}"
 
+
 def launch_browser_now(url: str) -> bool:
     """
     Open a URL using the best available launcher.
@@ -206,6 +209,7 @@ def launch_browser_now(url: str) -> bool:
     # --- Native Android Kivy ---
     if any(k in os.environ for k in ("ANDROID_ARGUMENT", "ANDROID_ENTRYPOINT")):
         from .adapters.kivy import is_android_kivy, launch_browser_in_kivy
+
         if is_android_kivy():
             return launch_browser_in_kivy(url)
 
@@ -227,7 +231,7 @@ def launch_browser_now(url: str) -> bool:
 
     # --- WSL / Windows Edge ---
     edge = shutil.which("microsoft-edge")
-    if on_wsl() and edge: #edge:
+    if on_wsl() and edge:  # edge:
         env = os.environ.copy()
         env["CHROME_LOG_LEVEL"] = "3"
         try:
@@ -276,9 +280,11 @@ def launch_browser_now(url: str) -> bool:
         logger.exception("webbrowser failed")
         return False
 
+
 # ----------------------------------------------------------------------
 # Combined helper
 # ----------------------------------------------------------------------
+
 
 def launch_browser_after_http_poll(
     url: str,
@@ -296,7 +302,7 @@ def launch_browser_after_http_poll(
     - open_local_server_url(url)
     - launch_browser_after_http_poll(url)
     - launch_browser_when_ready(url)
-    
+
     This function returns immediately.
 
     Parameters
@@ -346,27 +352,28 @@ def launch_browser_after_http_poll(
 
     return thread
 
+
 def browse_directory(path, **kwargs):
 
     url = serve_directory(path, **kwargs)
 
     launch_browser_now(url)
-    print(f"{url}",file=sys.stdout)
+    print(f"{url}", file=sys.stdout)
     return url
-
 
 
 # Cache the active server so repeated calls don't spawn duplicates.
 _server: Optional[subprocess.Popen] = None
 _server_port: Optional[int] = None
 _server_root: Optional[Path] = None
-                                                   
+
+
 def serve_directory(
-    path: str | Path,                              
+    path: str | Path,
     *,
-    host: str = "127.0.0.1",                       
+    host: str = "127.0.0.1",
     port: Optional[int] = None,
-) -> str:                                          
+) -> str:
     """
     Serve a directory using Python's built-in HTTP server.
 
@@ -436,7 +443,8 @@ def serve_directory(
 
     return f"http://{host}:{port}/"
 
-def serve_file(path:str | Path, *, host="127.0.0.1", port=None):
+
+def serve_file(path: str | Path, *, host="127.0.0.1", port=None):
     path = Path(path).expanduser().resolve()
 
     if not path.is_file():
@@ -446,12 +454,13 @@ def serve_file(path:str | Path, *, host="127.0.0.1", port=None):
 
     root_url = serve_directory(root, host=host, port=port)
 
-    #url = root_url + quote(path.name, safe="")
-    
+    # url = root_url + quote(path.name, safe="")
+
     relative = path.relative_to(root)
     url = root_url + quote(relative.as_posix(), safe="/")
 
     return url
+
 
 def shutdown_server():
     global _server, _server_port, _server_root
@@ -466,7 +475,7 @@ def shutdown_server():
     _server = None
     _server_port = None
     _server_root = None
-    
+
 
 def wait_for_server_shutdown():
     global _server

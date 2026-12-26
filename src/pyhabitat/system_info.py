@@ -1,14 +1,16 @@
 # src/pyhabitat/system_info.py
 from __future__ import annotations
+
+import os
 import platform
 import sys
 from pathlib import Path
-import os
 
 try:
     import distro  # external package, best for Linux detection, but pyhabitat doesnt use external packages
 except ImportError:
     distro = None
+
 
 class SystemInfo:
     """Detects the current OS, distro, and version information."""
@@ -54,7 +56,7 @@ class SystemInfo:
         if "android" in self.release.lower():
             return True
         return False
-    
+
     def get_windows_tag(self) -> str:
         """Differentiate Windows 10 vs 11 based on build number."""
         release, version, csd, ptype = platform.win32_ver()
@@ -66,7 +68,7 @@ class SystemInfo:
         if build_number >= 22000:
             return "windows11"
         return "windows10"
-    
+
     def get_os_tag(self) -> str:
         """Return a compact string for use in filenames (e.g. ubuntu22.04)."""
         if self.system == "Windows":
@@ -88,13 +90,13 @@ class SystemInfo:
             return distro_id
 
         return self.system.lower()
-    
+
     def get_arch(self) -> str:
         arch = self.architecture.lower()
         if arch in ("amd64", "x86_64"):
             return "x86_64"
         return self.architecture
-    
+
     def to_dict(self) -> dict:
         """Return a full snapshot of system information."""
         info = {
@@ -128,4 +130,3 @@ if __name__ == "__main__":
     sysinfo.pretty_print()
     sysinfo.get_os_tag()
     sysinfo.get_arch()
-    

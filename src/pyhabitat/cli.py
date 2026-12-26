@@ -1,14 +1,15 @@
 # src/pyhabitat/cli.py
 from __future__ import annotations
+
 import argparse
 import inspect
 import logging
-from pathlib import Path
 import sys
 import typing
-
+from pathlib import Path
 
 import pyhabitat
+
 from ._version import __version__
 from .logging_setup import configure_logging
 
@@ -18,51 +19,50 @@ logger = logging.getLogger(__name__)
 def run_cli() -> None:
     """Parse CLI arguments using subparsers for an elegant, scalable tool."""
     current_version = __version__
-    
+
     # Root parser
     parser = argparse.ArgumentParser(
         description="PyHabitat: Python environment and build introspection"
     )
     parser.add_argument(
-        '-v', '--version',
-        action='version',
-        version=f'PyHabitat {current_version}'
+        "-v", "--version", action="version", version=f"PyHabitat {current_version}"
     )
 
     parser.add_argument(
-        '--debug',
-        action='store_true',
-        help="Enable global verbose debug logging"
+        "--debug", action="store_true", help="Enable global verbose debug logging"
     )
 
     parser.add_argument(
-        '--info',
-        action='store_true',
-        help="Enable informative status logging"
+        "--info", action="store_true", help="Enable informative status logging"
     )
 
     parser.add_argument(
         "--clear-cache",
-        action='store_true',
+        action="store_true",
         help="Force fresh environment checks with cached results.",
     )
 
     # Subparsers for independent commands
     subparsers = parser.add_subparsers(
-        dest="command",
-        metavar="command",
-        help="Target function or routine to run"
+        dest="command", metavar="command", help="Target function or routine to run"
     )
 
     # 1. Register a dedicated subparser for the default full system report
-    report_parser = subparsers.add_parser("report", help="Run the full pyhabitat environment report (default)")
-    report_parser.add_argument("--path", type=str, default=None, help="Path to inspect (defaults to sys.argv[0])")
+    report_parser = subparsers.add_parser(
+        "report", help="Run the full pyhabitat environment report (default)"
+    )
+    report_parser.add_argument(
+        "--path",
+        type=str,
+        default=None,
+        help="Path to inspect (defaults to sys.argv[0])",
+    )
 
     # 2. Dynamically loop through __all__ and map functions to CLI sub-commands
     for name in pyhabitat.__all__:
         if name in ("__version__", "report", "safe_notify"):
             continue
-            
+
         func = getattr(pyhabitat, name, None)
         type_hints = typing.get_type_hints(func)
 
@@ -102,7 +102,7 @@ def run_cli() -> None:
                     kwargs["type"] = str
 
                 # ---
-                '''
+                """
                 kwargs = {
                     "dest": name,
                     "type": str,
@@ -112,14 +112,14 @@ def run_cli() -> None:
                     kwargs["required"] = True
                 else:
                     kwargs["default"] = param.default
-                '''
+                """
                 cmd_parser.add_argument(arg, **kwargs)
 
         # ---
         except (ValueError, TypeError):
             logger.warning("Cannot inspect %s", func)
             continue
-        
+
     # Intercept --clear-cache before parsing so it bypasses required subcommands
     if "--clear-cache" in sys.argv:
         if hasattr(pyhabitat, "clear_mpl_cache"):
@@ -137,6 +137,7 @@ def run_cli() -> None:
     args = parser.parse_args()
     # Initialize the zero-dep logging setup
     from .logging_setup import configure_logging
+
     configure_logging(debug=args.debug, info=args.info)
 
     # Execution logic branch
@@ -145,7 +146,7 @@ def run_cli() -> None:
         pyhabitat.report(path=report_path, debug=args.debug)
         return
     # ---
-    '''
+    """
     if args.command:
         func = getattr(pyhabitat, args.command)
         kwargs = {}
@@ -193,7 +194,7 @@ def run_cli() -> None:
 
 
         # ---
-    '''
+    """
     if args.command:
         func = getattr(pyhabitat, args.command)
 
@@ -227,11 +228,10 @@ def run_cli() -> None:
                     result, (str, bool, int, dict, list)
                 ):
                     import pprint
+
                     pprint.pprint(result.__dict__)
                 else:
                     print(result)
 
         except Exception as e:
-            pyhabitat.safe_notify(
-                f"Error executing '{args.command}': {e}"
-            )
+            pyhabitat.safe_notify(f"Error executing '{args.command}': {e}")

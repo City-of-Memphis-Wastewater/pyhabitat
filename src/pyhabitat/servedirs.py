@@ -7,11 +7,11 @@ from __future__ import annotations
 
 import os
 import threading
-from pathlib import Path
-from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
-from urllib.parse import quote
-from string import Template
 from html import escape
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from string import Template
+from urllib.parse import quote
 
 # ----------------------------
 # HTML template
@@ -86,6 +86,7 @@ HTML_PAGE = Template("""<!doctype html>
 # Handler
 # ----------------------------
 
+
 class ServedirsHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, directory=None, **kwargs):
         self.base_directory = Path(directory or os.getcwd()).resolve()
@@ -124,7 +125,7 @@ class ServedirsHandler(SimpleHTTPRequestHandler):
 
         for name in entries:
             full = os.path.join(path, name)
-            #display = name + ("/" if os.path.isdir(full) else "")
+            # display = name + ("/" if os.path.isdir(full) else "")
             display = escape(name) + ("/" if os.path.isdir(full) else "")
             link = quote(name)
 
@@ -133,8 +134,8 @@ class ServedirsHandler(SimpleHTTPRequestHandler):
 
             items.append(f'<li><a href="{link}">{display}</a></li>')
 
-        html = HTML_PAGE.substitute(items="\n".join(items)) # Template()
-        #html = HTML_PAGE.replace("{items}", "\n".join(items)) # no CSS
+        html = HTML_PAGE.substitute(items="\n".join(items))  # Template()
+        # html = HTML_PAGE.replace("{items}", "\n".join(items)) # no CSS
         encoded = html.encode("utf-8")
 
         self.send_response(200)
@@ -148,6 +149,7 @@ class ServedirsHandler(SimpleHTTPRequestHandler):
 # ----------------------------
 # Server runner
 # ----------------------------
+
 
 def serve_directory_custom(path: str | Path, host="127.0.0.1", port=8000):
     path = Path(path).resolve()
@@ -171,6 +173,7 @@ def serve_directory_custom(path: str | Path, host="127.0.0.1", port=8000):
     finally:
         httpd.server_close()
         print("Server stopped")
+
 
 if __name__ == "__main__":
     import argparse

@@ -1,13 +1,15 @@
 # src/pyhabitat/logging_setup.py
 from __future__ import annotations
+
 import logging
 import sys
 
 logger = logging.getLogger("pyhabitat")
 
+
 def configure_logging(debug: bool = False, info: bool = False) -> None:
     """Configures the package-level logger using standard built-in formats."""
-    
+
     # Priority: debug > verbose > default (WARNING)
     if debug:
         level = logging.DEBUG

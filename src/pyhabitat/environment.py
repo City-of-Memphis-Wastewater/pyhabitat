@@ -1,9 +1,11 @@
 # src/pyhabitat/environment.py
-from __future__ import annotations # Delays annotation evaluation, allowing modern 3.10+ type syntax and forward references in older Python versions 3.8 and 3.9
+from __future__ import \
+    annotations  # Delays annotation evaluation, allowing modern 3.10+ type syntax and forward references in older Python versions 3.8 and 3.9
+
+import logging
+import os
 import platform
 import sys
-import os
-import logging
 
 # On Windows, we need the msvcrt module for non-blocking I/O
 try:
@@ -14,72 +16,76 @@ except ImportError:
 logger = logging.getLogger(__name__)
 
 __all__ = [
-    'on_termux',
-    'on_freebsd',
-    'on_linux',
-    'on_pydroid',
-    'on_chromeos_crostini',
-    'on_android',
-    'on_windows',
-    'on_wsl',
-    'on_macos',
-    'on_ish_alpine',
-    'as_pyinstaller',
-    'as_frozen',
-    'is_msix',
-    'in_repl',
-    'interp_path',
-    'get_interp_shebang'
+    "on_termux",
+    "on_freebsd",
+    "on_linux",
+    "on_pydroid",
+    "on_chromeos_crostini",
+    "on_android",
+    "on_windows",
+    "on_wsl",
+    "on_macos",
+    "on_ish_alpine",
+    "as_pyinstaller",
+    "as_frozen",
+    "is_msix",
+    "in_repl",
+    "interp_path",
+    "get_interp_shebang",
 ]
+
 
 # --- ENVIRONMENT AND OPERATING SYSTEM CHECKS ---
 def on_termux() -> bool:
     """Detect if running in Termux environment on Android, based on Termux-specific environmental variables."""
-    
-    if platform.system() not in ('Linux', 'Android'):
+
+    if platform.system() not in ("Linux", "Android"):
         return False
-    
-    termux_path_prefix = '/data/data/com.termux'
-    
+
+    termux_path_prefix = "/data/data/com.termux"
+
     # Termux-specific environment variable ($PREFIX)
     # The actual prefix is /data/data/com.termux/files/usr
-    if os.environ.get('PREFIX', default='').startswith(termux_path_prefix + '/usr'):
-        return True
-    
-    # Termux-specific environment variable ($HOME)
-    # The actual home is /data/data/com.termux/files/home
-    if os.environ.get('HOME', default='').startswith(termux_path_prefix + '/home'):
+    if os.environ.get("PREFIX", default="").startswith(termux_path_prefix + "/usr"):
         return True
 
-    # Code insight: The os.environ.get command returns the supplied default if the key is not found. 
-    #   None is retured if a default is not speficied.
-    
-    # Termux-specific environment variable ($TERMUX_VERSION)
-    if 'TERMUX_VERSION' in os.environ:
+    # Termux-specific environment variable ($HOME)
+    # The actual home is /data/data/com.termux/files/home
+    if os.environ.get("HOME", default="").startswith(termux_path_prefix + "/home"):
         return True
-    
+
+    # Code insight: The os.environ.get command returns the supplied default if the key is not found.
+    #   None is retured if a default is not speficied.
+
+    # Termux-specific environment variable ($TERMUX_VERSION)
+    if "TERMUX_VERSION" in os.environ:
+        return True
+
     return False
+
 
 def on_freebsd() -> bool:
     """Detect if running on FreeBSD."""
-    return platform.system() == 'FreeBSD'
+    return platform.system() == "FreeBSD"
+
 
 def on_linux():
     """
     Detect if running on Linux.
-    Basic, expected; `platform.system() == 'Linux'` 
+    Basic, expected; `platform.system() == 'Linux'`
     """
-    #return platform.system() == 'Linux' 
+    # return platform.system() == 'Linux'
     return platform.system() in ("Linux", "Android")
+
 
 def on_android() -> bool:
     """
     Detect if running on Android.
-    
+
     Note: The on_termux() function is more robust and safe for Termux.
     Checking for Termux with on_termux() does not require checking for Android with on_android().
 
-    on_android() will be True on:   
+    on_android() will be True on:
         - Sandboxed IDE's:
             - Pydroid3
             - QPython
@@ -93,9 +99,9 @@ def on_android() -> bool:
         - Full Virtual Machines:
             - VirtualBox
             - VMware
-            - QEMU      
+            - QEMU
     """
-    
+
     # Newer Python (3.13+)
     if platform.system() == "Android":
         return True
@@ -105,35 +111,34 @@ def on_android() -> bool:
         return "android" in platform.platform().lower()
 
     return False
-    
+
+
 def on_wsl():
     """Return True if running inside Windows Subsystem for Linux (WSL or WSL2)."""
     # Must look like Linux, not Windows
     if platform.system() != "Linux":
         return False
 
-     
     # --- Check environment variables for WSL2 ---
-    # False negative risk: 
+    # False negative risk:
     # Environment variables may be absent in older WSL1 installs.
     # False negative likelihood: low.
     if "WSL_DISTRO_NAME" in os.environ or "WSL_INTEROP" in os.environ:
         return True
 
     # --- Check kernel info for 'microsoft' or 'wsl' string (Fallback) ---
-    # False negative risk: 
+    # False negative risk:
     # Custom kernels, future Windows versions, or minimal WSL distros may omit 'microsoft' in strings.
     # False negative likelihood: Very low to moderate.
     try:
         with open("/proc/version") as f:
-            version_info = f.read().lower() 
+            version_info = f.read().lower()
             if "microsoft" in version_info or "wsl" in version_info:
                 return True
     except (IOError, OSError):
         # This block would catch the PermissionError!
         # It would simply 'pass' and move on.
         pass
-
 
     # Check for WSL-specific mounts (fallback)
     """
@@ -151,15 +156,16 @@ def on_wsl():
             if "microsoft" in osrelease:
                 return True
     except (IOError, OSError):
-    # This block would catch the PermissionError, an FileNotFound
+        # This block would catch the PermissionError, an FileNotFound
         pass
 
     try:
-        if 'microsoft' in platform.uname().release.lower():
+        if "microsoft" in platform.uname().release.lower():
             return True
     except:
-        pass    
+        pass
     return False
+
 
 def on_pydroid():
     """Return True if running under Pydroid 3 (Android app)."""
@@ -171,6 +177,7 @@ def on_pydroid():
         return True
 
     return any("pydroid" in p.lower() for p in sys.path)
+
 
 def on_chromeos_crostini() -> bool:
     """
@@ -184,23 +191,26 @@ def on_chromeos_crostini() -> bool:
 
     # 2. ChromeOS maps the host filesystem to /mnt/chromeos.
     # This is a standard architectural feature of Crostini.
-    if os.path.exists('/mnt/chromeos'):
+    if os.path.exists("/mnt/chromeos"):
         return True
 
-    # 3. Fallback: Check for the 'cros' GTK input module 
+    # 3. Fallback: Check for the 'cros' GTK input module
     # (present in your environment variables).
-    if os.environ.get('GTK_IM_MODULE') == 'cros':
+    if os.environ.get("GTK_IM_MODULE") == "cros":
         return True
 
     return False
 
+
 def on_windows() -> bool:
     """Detect if running on Windows."""
-    return platform.system() == 'Windows'
+    return platform.system() == "Windows"
+
 
 def on_macos() -> bool:
     """Detect if running on MacOS. Does not consider on_ish_alpine()."""
-    return (platform.system() == 'Darwin')
+    return platform.system() == "Darwin"
+
 
 def on_ish_alpine() -> bool:
     """
@@ -209,19 +219,20 @@ def on_ish_alpine() -> bool:
     # platform.system() usually returns 'Linux' in iSH
 
     # iSH runs on iOS but reports 'Linux' via platform.system()
-    if platform.system() not in ('Linux', 'iOS','iPadOS'):
+    if platform.system() not in ("Linux", "iOS", "iPadOS"):
         return False
-        
+
     # On iSH, /etc/apk/ will exist. However, this is not unique to iSH as standard Alpine Linux also has this directory.
     # Therefore, we need an additional check to differentiate iSH from standard Alpine.
     # HIGHLY SPECIFIC iSH CHECK: Look for the unique /proc/ish/ directory.
-    # This directory is created by the iSH pseudo-kernel and does not exist 
+    # This directory is created by the iSH pseudo-kernel and does not exist
     # on standard Alpine or other Linux distributions.
-    if os.path.isdir('/etc/apk/') and os.path.isdir('/proc/ish'):
+    if os.path.isdir("/etc/apk/") and os.path.isdir("/proc/ish"):
         # This combination is highly specific to iSH Alpine.
         return True
-    
+
     return False
+
 
 def in_repl() -> bool:
     """
@@ -234,7 +245,7 @@ def in_repl() -> bool:
     Returns:
         bool: True if running in the Python REPL; False otherwise.
     """
-    return hasattr(sys, 'ps1')
+    return hasattr(sys, "ps1")
 
 
 def is_msix() -> bool:
@@ -266,7 +277,7 @@ def is_msix() -> bool:
     GetCurrentPackageFullName = ctypes.windll.kernel32.GetCurrentPackageFullName
     GetCurrentPackageFullName.argtypes = [
         ctypes.POINTER(wintypes.UINT),
-        wintypes.LPWSTR
+        wintypes.LPWSTR,
     ]
     GetCurrentPackageFullName.restype = wintypes.LONG
 
@@ -286,33 +297,38 @@ def is_msix() -> bool:
 
     return rc == 0
 
+
 # --- BUILD AND EXECUTABLE CHECKS ---
-    
+
+
 def as_pyinstaller():
     """Detects if the Python script is running as a 'frozen' in the course of generating a PyInstaller binary executable."""
     # If the app is frozen AND has the PyInstaller-specific temporary folder path
-    return as_frozen() and hasattr(sys, '_MEIPASS')
+    return as_frozen() and hasattr(sys, "_MEIPASS")
+
 
 # The standard way to check for a frozen state:
 def as_frozen():
     """
-    Detects if the Python script is running as a 'frozen' (standalone) 
+    Detects if the Python script is running as a 'frozen' (standalone)
     executable created by a tool like PyInstaller, cx_Freeze, or Nuitka.
 
-    This check is crucial for handling file paths, finding resources, 
-    and general environment assumptions, as a frozen executable's 
-    structure differs significantly from a standard script execution 
+    This check is crucial for handling file paths, finding resources,
+    and general environment assumptions, as a frozen executable's
+    structure differs significantly from a standard script execution
     or a virtual environment.
 
     The check is based on examining the 'frozen' attribute of the sys module.
 
     Returns:
-        bool: True if the application is running as a frozen executable; 
+        bool: True if the application is running as a frozen executable;
               False otherwise.
     """
-    return getattr(sys, 'frozen', False)
-    
+    return getattr(sys, "frozen", False)
+
+
 # --- Interpreter Check ---
+
 
 def interp_path(debug: bool = False) -> str:
     """
@@ -340,9 +356,9 @@ def get_interp_shebang() -> str:
     Returns the most compatible shebang for the current platform.
     No hash symbol is included.
     """
-    if os.name == 'nt':
+    if os.name == "nt":
         # Generic python call for Windows PATH/Registry association
-        return "python" 
-    
+        return "python"
+
     # Standard Unix/Termux portable path
     return "/usr/bin/env python3"
