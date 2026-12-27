@@ -71,10 +71,43 @@ __all__ = [
 ]
 
 if TYPE_CHECKING:
-    # for pyright
-    from .environment import on_termux  # other environment exports
-    from .launch import show_system_explorer  # other launch exports
-    from .web_check import web_browser_is_available  # reporting exports
+    from .environment import (
+        on_termux,
+        on_freebsd,
+        on_linux,
+        on_pydroid,
+        on_android,
+        on_windows,
+        on_wsl,
+        on_macos,
+        on_chromeos_crostini,
+        on_ish_alpine,
+        as_pyinstaller,
+        as_frozen,
+        is_msix,
+        in_repl,
+        interp_path,
+        get_interp_shebang,
+    )
+
+    from .file_character import (
+        is_elf,
+        is_pyz,
+        is_windows_portable_executable,
+        is_macos_executable,
+        is_pipx,
+        is_python_script,
+        is_in_git_repo,
+        read_magic_bytes,
+        check_executable_path,
+    )
+
+    from .launch import (
+        edit_textfile,
+        show_system_explorer,
+        launch_file,
+        open_with_thunar,
+    )
 
 _ENVIRONMENT_EXPORTS = {
     "on_termux",
