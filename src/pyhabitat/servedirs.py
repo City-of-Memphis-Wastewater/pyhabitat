@@ -115,7 +115,7 @@ class ServedirsHandler(SimpleHTTPRequestHandler):
             entries = sorted(os.listdir(path))
         except OSError:
             self.send_error(404, "No permission to list directory")
-            return None
+            return
 
         items = []
 
@@ -143,7 +143,7 @@ class ServedirsHandler(SimpleHTTPRequestHandler):
         self.send_header("Content-Length", str(len(encoded)))
         self.end_headers()
         self.wfile.write(encoded)
-        return None
+        return
 
 
 # ----------------------------

@@ -13,7 +13,6 @@ def get_version() -> str:
             return version_file.read_text(encoding="utf-8").strip()
     except Exception:
         print("VERSION not found")
-        pass
 
     # 2. Fallback to metadata (Installed via pip without source available)
     try:

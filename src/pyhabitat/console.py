@@ -11,12 +11,12 @@ from ._compat import cache
 from .environment import on_windows
 
 __all__ = [
-    "is_likely_ci_or_non_interactive",
-    "interactive_terminal_is_available",
-    "user_darrin_deyoung",
-    "is_running_in_uvicorn",
     "can_spawn_shell",
+    "interactive_terminal_is_available",
+    "is_likely_ci_or_non_interactive",
+    "is_running_in_uvicorn",
     "safe_notify",
+    "user_darrin_deyoung",
 ]
 
 
@@ -118,7 +118,8 @@ def interactive_terminal_is_available():
     # If the TTY is attached, but the process is currently serving an ASGI application
     # (like Uvicorn running your FastAPI app), it is NOT interactively available for new CLI input.
     if is_running_in_uvicorn():
-        # This prevents the CLI from "steamrolling" the prompts when the user presses Fetch.
+        # This prevents the CLI from "steamrolling" the prompts when the user
+        # presses Fetch.
         return False
 
     # Check of a new shell can be launched to print stuff

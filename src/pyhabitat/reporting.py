@@ -63,10 +63,16 @@ def report(path=None, debug=False):
     print("\nCapability Checks")
     print("-------------------------")
     print(f"tkinter_is_available(): {ph.tkinter_is_available()}")
-    print(f"matplotlib_is_available_for_gui_plotting(): {
-        ph.matplotlib_is_available_for_gui_plotting()}")
-    print(f"matplotlib_is_available_for_headless_image_export(): {
-        ph.matplotlib_is_available_for_headless_image_export()}")
+    print(
+        f"matplotlib_is_available_for_gui_plotting(): {
+            ph.matplotlib_is_available_for_gui_plotting()
+        }"
+    )
+    print(
+        f"matplotlib_is_available_for_headless_image_export(): {
+            ph.matplotlib_is_available_for_headless_image_export()
+        }"
+    )
     print(f"web_browser_is_available(): {ph.web_browser_is_available()}")
     print(f"interactive_terminal_is_available(): {ph.interactive_terminal_is_available()}")
     print("\nInterpreter Checks")
@@ -85,29 +91,29 @@ def report(path=None, debug=False):
     print(
         f"is_elf(ph.interp_path()): {ph.is_elf(ph.interp_path(), debug=debug, suppress_debug=True)}"
     )
-    print(f"is_windows_portable_executable(ph.interp_path()): {
-        ph.is_windows_portable_executable(
-            ph.interp_path(),
-            debug=debug,
-            suppress_debug=True)}")
-    print(f"is_macos_executable(ph.interp_path()): {
-        ph.is_macos_executable(
-            ph.interp_path(),
-            debug=debug,
-            suppress_debug=True)}")
+    print(
+        f"is_windows_portable_executable(ph.interp_path()): {
+            ph.is_windows_portable_executable(ph.interp_path(), debug=debug, suppress_debug=True)
+        }"
+    )
+    print(
+        f"is_macos_executable(ph.interp_path()): {
+            ph.is_macos_executable(ph.interp_path(), debug=debug, suppress_debug=True)
+        }"
+    )
     print(
         f"is_pyz(ph.interp_path()): {ph.is_pyz(ph.interp_path(), debug=debug, suppress_debug=True)}"
     )
-    print(f"is_pipx(ph.interp_path()): {
-        ph.is_pipx(
-            ph.interp_path(),
-            debug=debug,
-            suppress_debug=True)}")
-    print(f"is_python_script(ph.interp_path()): {
-        ph.is_python_script(
-            ph.interp_path(),
-            debug=debug,
-            suppress_debug=True)}")
+    print(
+        f"is_pipx(ph.interp_path()): {
+            ph.is_pipx(ph.interp_path(), debug=debug, suppress_debug=True)
+        }"
+    )
+    print(
+        f"is_python_script(ph.interp_path()): {
+            ph.is_python_script(ph.interp_path(), debug=debug, suppress_debug=True)
+        }"
+    )
     print("\nCurrent Environment Check")
     print("# // Based on sys.argv[0]")
     print("-----------------------------")
@@ -124,7 +130,7 @@ def report(path=None, debug=False):
     script_path = None
     if path or (sys.argv[0] and sys.argv[0] != "-c"):
         script_path = Path(path or sys.argv[0]).resolve()
-    print(f"sys.argv[0] = {str(sys.argv[0])}")
+    print(f"sys.argv[0] = {sys.argv[0]!s}")
     if script_path is not None:
         print(f"script_path = {script_path}")
         if debug:
@@ -137,23 +143,23 @@ def report(path=None, debug=False):
             # print(f"read_magic_bites(script_path, debug=True)")
             ph.read_magic_bytes(script_path, debug=debug)
         print(f"is_elf(): {ph.is_elf(script_path, debug=debug, suppress_debug=True)}")
-        print(f"is_windows_portable_executable(): {
-            ph.is_windows_portable_executable(
-                script_path,
-                debug=debug,
-                suppress_debug=True)}")
-        print(f"is_macos_executable(): {
-            ph.is_macos_executable(
-                script_path,
-                debug=debug,
-                suppress_debug=True)}")
+        print(
+            f"is_windows_portable_executable(): {
+                ph.is_windows_portable_executable(script_path, debug=debug, suppress_debug=True)
+            }"
+        )
+        print(
+            f"is_macos_executable(): {
+                ph.is_macos_executable(script_path, debug=debug, suppress_debug=True)
+            }"
+        )
         print(f"is_pyz(): {ph.is_pyz(script_path, debug=debug, suppress_debug=True)}")
         print(f"is_pipx(): {ph.is_pipx(script_path, debug=debug, suppress_debug=True)}")
-        print(f"is_python_script(): {
-            ph.is_python_script(
-                script_path,
-                debug=debug,
-                suppress_debug=True)}")
+        print(
+            f"is_python_script(): {
+                ph.is_python_script(script_path, debug=debug, suppress_debug=True)
+            }"
+        )
     else:
         print("Skipping: ")
         print("    is_elf(), ")
@@ -163,11 +169,11 @@ def report(path=None, debug=False):
         print("    is_pipx(), ")
         print("    is_python_script(), ")
         print("All False, script_path is None.")
-    print("")
+    print()
     print("=================================")
     print("=== PyHabitat Report Complete ===")
     print("=================================")
-    print("")
+    print()
     if should_pause():
         print("Press Return to Continue...", file=sys.stderr)
         sys.stdin.readline()

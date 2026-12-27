@@ -19,11 +19,11 @@ from .environment import on_linux, on_termux
 #    msvcrt = None
 
 __all__ = [
+    "AppMode",
     "matplotlib_is_available_for_gui_plotting",
     "matplotlib_is_available_for_headless_image_export",
-    "tkinter_is_available",
-    "AppMode",
     "probe_app_mode_mgu",
+    "tkinter_is_available",
 ]
 
 

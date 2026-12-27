@@ -74,7 +74,6 @@ def run_cli() -> None:
             sig = inspect.signature(func)
 
             for name, param in sig.parameters.items():
-
                 # skip debug and info arga because they exist as base command flags
                 if name in {"debug", "info"}:
                     continue

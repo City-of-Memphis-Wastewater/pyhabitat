@@ -48,12 +48,12 @@ from .environment import on_linux, on_termux, on_wsl
 logger = logging.getLogger(__name__)
 
 __all__ = [
+    "browse_directory",
+    "find_open_port",
     "launch_browser_after_http_poll",
     "launch_browser_now",
-    "find_open_port",
-    "browse_directory",
-    "serve_file",
     "serve_directory",
+    "serve_file",
     "shutdown_server",
     "wait_for_server_shutdown",
 ]
@@ -112,7 +112,6 @@ def wait_until_http_ready(
     deadline = time.monotonic() + timeout
 
     while time.monotonic() < deadline:
-
         try:
             with urllib.request.urlopen(url, timeout=1):
                 return True
@@ -214,7 +213,6 @@ def launch_browser_now(url: str) -> bool:
     # --- Termux ---
     termux_launcher = shutil.which("termux-open-url")
     if on_termux() and termux_launcher:
-
         try:
             subprocess.Popen(
                 ["termux-open-url", url],
@@ -256,7 +254,6 @@ def launch_browser_now(url: str) -> bool:
     # --- Linux desktop ---
     linux_launcher = shutil.which("xdg-open")
     if on_linux() and linux_launcher:
-
         try:
             subprocess.Popen(
                 ["xdg-open", url],
@@ -327,13 +324,11 @@ def launch_browser_after_http_poll(
             timeout=timeout,
             poll_interval=poll_interval,
         ):
-
             logger.debug("Server ready: %s", url)
 
             launch_browser_now(url)
 
         else:
-
             logger.warning(
                 "Timed out after %.1fs waiting for %s",
                 timeout,

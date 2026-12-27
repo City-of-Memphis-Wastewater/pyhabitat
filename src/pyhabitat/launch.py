@@ -33,9 +33,9 @@ logger = logging.getLogger(__name__)
 
 __all__ = [
     "edit_textfile",
-    "show_system_explorer",
     "launch_file",
     "open_with_thunar",
+    "show_system_explorer",
 ]
 
 # --- LAUNCH MECHANISMS BASED ON ENVIRONMENT ---
@@ -74,20 +74,18 @@ def edit_textfile(path: Path | str | None = None, background: Optional[bool] = N
     launcher = subprocess.Popen if is_async else subprocess.run
 
     try:
-
         # --- Windows ---
         if on_windows():
-
             # Force resolve to handle MSIX VFS redirection
             # Force resolve AND normalize slashes for the Windows API
             abs_path = os.path.normpath(str(Path(path).resolve()))
             # success = False
 
             # 0: Special case: MSIX files (Sandboxed, os.startfile() known to fail
-            if is_msix():  #
-
+            if is_msix():
                 try:
-                    # Use the explicit path to System32 notepad to bypass environment issues
+                    # Use the explicit path to System32 notepad to bypass environment
+                    # issues
                     system_notepad = os.path.join(
                         os.environ.get("SystemRoot", "C:\\Windows"),
                         "System32",
@@ -170,15 +168,21 @@ def edit_textfile(path: Path | str | None = None, background: Optional[bool] = N
                     # If we are in a GUI, the user might need to look at the terminal they
                     # launched from
                     if is_async:
-                        print(f"\n[Note] No GUI editor found. Opening {
-                            path.name} in nano within the terminal.")
+                        print(
+                            f"\n[Note] No GUI editor found. Opening {
+                                path.name
+                            } in nano within the terminal."
+                        )
 
                     subprocess.run(["nano", str(path)])
                     success = True
                 else:
                     # Absolute last resort
                     print(
-                        f"\n[Error] No suitable editor (GUI or Terminal) found. File saved at: {path}"
+                        (
+                            f"\n[Error] No suitable editor (GUI or Terminal) found. "
+                            f"File saved at: {path}"
+                        )
                     )
 
         # --- Standard Desktop Linux ---
@@ -187,9 +191,11 @@ def edit_textfile(path: Path | str | None = None, background: Optional[bool] = N
             success = False
 
             # 1. Try System Default (xdg-open)
-            # We use subprocess.run here to check if the OS actually knows how to handle the file.
+            # We use subprocess.run here to check if the OS actually knows how to
+            # handle the file.
             try:
-                # capture_output=True keeps the 'no mailcap rules' error out of the user's console
+                # capture_output=True keeps the 'no mailcap rules' error out of the
+                # user's console
                 subprocess.run(["xdg-open", str(path)], check=True, capture_output=True)
                 # xdg open is non ideal for editing if it shows the web viewer, which
                 # happens to me in wsl; can i first access for which program will be used
@@ -220,8 +226,11 @@ def edit_textfile(path: Path | str | None = None, background: Optional[bool] = N
                     # If we are in a GUI, the user might need to look at the terminal they
                     # launched from
                     if is_async:
-                        print(f"\n[Note] No GUI editor found. Opening {
-                            path.name} in nano within the terminal.")
+                        print(
+                            f"\n[Note] No GUI editor found. Opening {
+                                path.name
+                            } in nano within the terminal."
+                        )
 
                     subprocess.run(["nano", str(path)])
                     success = True
@@ -256,9 +265,12 @@ def _run_dos2unix(path: Path | str | None = None):
     path = Path(path).resolve()
 
     try:
-        # We rely on shutil.which not being needed, as this is a robust built-in utility on most targets
-        # The command won't raise an exception unless the process itself fails, not just if the utility isn't found.
-        # We also don't use check=True here to allow silent failure if the utility
+        # We rely on shutil.which not being needed, 
+        # as this is a robust built-in utility on most targets
+        # The command won't raise an exception unless the process 
+        # itself fails, not just if the utility isn't found.
+        # We also don't use check=True here to allow silent 
+        # failure if the utility
         # is missing (e.g., minimalist Linux).
         subprocess.run(
             ["dos2unix", str(path)],
@@ -282,7 +294,8 @@ def send_file_path_to_windows_explorer_on_wsl(path: str | Path) -> None:
     try:
         win_path = subprocess.check_output(["wslpath", "-w", path]).decode().strip()
     except (subprocess.CalledProcessError, FileNotFoundError):
-        # Fallback if wslpath fails: just use the path as-is (though likely to fail explorer)
+        # Fallback if wslpath fails: just use the path as-is (though likely to
+        # fail explorer)
         win_path = path
     explorer_cmd = "explorer.exe"
     if shutil.which("explorer.exe") is None:
@@ -330,7 +343,8 @@ def show_system_explorer(
             if _use_thunar_on_wsl in ("1", "true", "on"):
                 open_with_thunar(path)
             else:
-                # 1. Convert Linux path to Windows path using wslpath (built-in WSL utility)
+                # 1. Convert Linux path to Windows path using wslpath (built-in WSL
+                # utility)
                 send_file_path_to_windows_explorer_on_wsl(path)
                 # consider adding thunar message
         elif on_windows():

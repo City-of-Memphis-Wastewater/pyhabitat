@@ -17,28 +17,31 @@ except ImportError:
 logger = logging.getLogger(__name__)
 
 __all__ = [
-    "on_termux",
-    "on_freebsd",
-    "on_linux",
-    "on_pydroid",
-    "on_chromeos_crostini",
-    "on_android",
-    "on_windows",
-    "on_wsl",
-    "on_macos",
-    "on_ish_alpine",
-    "as_pyinstaller",
     "as_frozen",
-    "is_msix",
+    "as_pyinstaller",
+    "get_interp_shebang",
     "in_repl",
     "interp_path",
-    "get_interp_shebang",
+    "is_msix",
+    "on_android",
+    "on_chromeos_crostini",
+    "on_freebsd",
+    "on_ish_alpine",
+    "on_linux",
+    "on_macos",
+    "on_pydroid",
+    "on_termux",
+    "on_windows",
+    "on_wsl",
 ]
 
 
 # --- ENVIRONMENT AND OPERATING SYSTEM CHECKS ---
 def on_termux() -> bool:
-    """Detect if running in Termux environment on Android, based on Termux-specific environmental variables."""
+    """
+    Detect if running in Termux environment on Android, 
+    based on Termux-specific environmental variables.
+    """
 
     if platform.system() not in ("Linux", "Android"):
         return False
@@ -55,7 +58,8 @@ def on_termux() -> bool:
     if os.environ.get("HOME", default="").startswith(termux_path_prefix + "/home"):
         return True
 
-    # Code insight: The os.environ.get command returns the supplied default if the key is not found.
+    # Code insight: The os.environ.get command returns the supplied default if 
+    # the key is not found.
     #   None is retured if a default is not speficied.
 
     # Termux-specific environment variable ($TERMUX_VERSION)
@@ -84,7 +88,8 @@ def on_android() -> bool:
     Detect if running on Android.
 
     Note: The on_termux() function is more robust and safe for Termux.
-    Checking for Termux with on_termux() does not require checking for Android with on_android().
+    Checking for Termux with on_termux() does not require checking for Android
+    with on_android().
 
     on_android() will be True on:
         - Sandboxed IDE's:
@@ -127,16 +132,17 @@ def on_wsl():
     if "WSL_DISTRO_NAME" in os.environ or "WSL_INTEROP" in os.environ:
         return True
 
-    # --- Check kernel info for 'microsoft' or 'wsl' string (Fallback) ---
+    # --- Check kernel info for 'microsoft' or 'wsl' string (Fallback)
     # False negative risk:
-    # Custom kernels, future Windows versions, or minimal WSL distros may omit 'microsoft' in strings.
+    # Custom kernels, future Windows versions, or minimal WSL distros may 
+    # omit 'microsoft' in strings.
     # False negative likelihood: Very low to moderate.
     try:
         with open("/proc/version") as f:
             version_info = f.read().lower()
             if "microsoft" in version_info or "wsl" in version_info:
                 return True
-    except (IOError, OSError):
+    except OSError:
         # This block would catch the PermissionError!
         # It would simply 'pass' and move on.
         pass
@@ -144,11 +150,14 @@ def on_wsl():
     # Check for WSL-specific mounts (fallback)
     """
     /proc/sys/kernel/osrelease
-    Purpose: Contains the kernel release string. In WSL, it usually contains "microsoft" (WSL2) or "microsoft-standard" (WSL1).
-    Very reliable for detecting WSL1 and WSL2 unless someone compiled a custom kernel and removed the microsoft string.
+    Purpose: Contains the kernel release string. In WSL, 
+    it usually contains "microsoft" (WSL2) or "microsoft-standard" (WSL1).
+    Very reliable for detecting WSL1 and WSL2 unless someone 
+    compiled a custom kernel and removed the microsoft string.
 
     False negative risk:
-    If /proc/sys/kernel/osrelease cannot be read due to permissions, a containerized WSL distro, or some sandboxed environment.
+    If /proc/sys/kernel/osrelease cannot be read due 
+    to permissions, a containerized WSL distro, or some sandboxed environment.
     # False negative likelihood: Very low.
     """
     try:
@@ -156,7 +165,7 @@ def on_wsl():
             osrelease = f.read().lower()
             if "microsoft" in osrelease:
                 return True
-    except (IOError, OSError):
+    except OSError:
         # This block would catch the PermissionError, an FileNotFound
         pass
 
@@ -183,9 +192,11 @@ def on_pydroid():
 def on_chromeos_crostini() -> bool:
     """
     Detects if running within a Crostini Linux container on ChromeOS.
-    Checks for the Sommelier compositor and ChromeOS-specific mount points.
+    Checks for the Sommelier compositor and ChromeOS-specific mount 
+    points.
     """
-    # 1. Sommelier handles Wayland/X11 bridging from the container to ChromeOS.
+    # 1. Sommelier handles Wayland/X11 bridging from the container to 
+    # ChromeOS.
     # These variables are injected by the ChromeOS guest environment.
     if "SOMMELIER_VERSION" in os.environ or "SOMMELIER_VM_IDENTIFIER" in os.environ:
         return True
@@ -223,8 +234,10 @@ def on_ish_alpine() -> bool:
     if platform.system() not in ("Linux", "iOS", "iPadOS"):
         return False
 
-    # On iSH, /etc/apk/ will exist. However, this is not unique to iSH as standard Alpine Linux also has this directory.
-    # Therefore, we need an additional check to differentiate iSH from standard Alpine.
+    # On iSH, /etc/apk/ will exist. However, this is not unique to
+    # iSH as standard Alpine Linux also has this directory.
+    # Therefore, we need an additional check to differentiate iSH from 
+    # standard Alpine.
     # HIGHLY SPECIFIC iSH CHECK: Look for the unique /proc/ish/ directory.
     # This directory is created by the iSH pseudo-kernel and does not exist
     # on standard Alpine or other Linux distributions.
@@ -237,10 +250,13 @@ def on_ish_alpine() -> bool:
 
 def in_repl() -> bool:
     """
-    Detects if the code is running in the Python interactive REPL (e.g., when 'python' is typed in a console).
+    Detects if the code is running in the Python interactive REPL 
+    (e.g., when 'python' is typed in a console).
 
-    This function specifically checks for the Python REPL by verifying the presence of the interactive
-    prompt (`sys.ps1`). It returns False for other interactive terminal scenarios, such as running a
+    This function specifically checks for the Python REPL by verifying the 
+    presence of the interactive
+    prompt (`sys.ps1`). It returns False for other interactive terminal 
+    scenarios, such as running a
     PyInstaller binary in a console.
 
     Returns:
@@ -262,7 +278,8 @@ def is_msix() -> bool:
     Returns:
         bool: True if running inside an MSIX/AppX package; False otherwise.
 
-    This function cannot be dual-use for introspection as well as checking arbitrary paths.
+    This function cannot be dual-use for introspection as well as checking 
+    arbitrary paths.
     This function is only for introspection  and should accept no arguments.
     """
     if platform.system() != "Windows":
@@ -303,7 +320,8 @@ def is_msix() -> bool:
 
 
 def as_pyinstaller():
-    """Detects if the Python script is running as a 'frozen' in the course of generating a PyInstaller binary executable."""
+    """Detects if the Python script is running as a 'frozen' in the course of 
+    generating a PyInstaller binary executable."""
     # If the app is frozen AND has the PyInstaller-specific temporary folder path
     return as_frozen() and hasattr(sys, "_MEIPASS")
 
@@ -344,7 +362,8 @@ def interp_path(debug: bool = False) -> str:
         print_path: If True, prints the interpreter path to stdout.
 
     Returns:
-        str: The path to the Python interpreter binary, or an empty string if unavailable.
+        str: The path to the Python interpreter binary, or an empty string if 
+        unavailable.
     """
     path = sys.executable
     if debug:
