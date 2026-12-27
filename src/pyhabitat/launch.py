@@ -40,8 +40,10 @@ __all__ = [
 
 # --- LAUNCH MECHANISMS BASED ON ENVIRONMENT ---
 
-
-def edit_textfile(path: Path | str | None = None, background: Optional[bool] = None) -> None:
+def edit_textfile(
+    path: Optional[Union[Path, str]] = None,
+    background: Optional[bool] = None,
+) -> None:
     """
     Opens a file with the environment's default application.
 
@@ -122,7 +124,7 @@ def edit_textfile(path: Path | str | None = None, background: Optional[bool] = N
             try:
                 # Try to run directly assuming tools exist
                 _run_dos2unix(path)
-                subprocess.run(["nano", str(path)])
+                subprocess.run(["nano", str(path)], check=False)
             except FileNotFoundError:
                 # Fallback: Install missing tools
                 # Using -y ensures the package manager doesn't hang waiting for a 'Yes'
