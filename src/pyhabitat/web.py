@@ -206,13 +206,6 @@ def launch_browser_now(url: str) -> bool:
     """
     url = _prepare_url(url)
 
-    # --- Native Android Kivy ---
-    if any(k in os.environ for k in ("ANDROID_ARGUMENT", "ANDROID_ENTRYPOINT")):
-        from .adapters.kivy import is_android_kivy, launch_browser_in_kivy
-
-        if is_android_kivy():
-            return launch_browser_in_kivy(url)
-
     # --- Termux ---
     termux_launcher = shutil.which("termux-open-url")
     if on_termux() and termux_launcher:
