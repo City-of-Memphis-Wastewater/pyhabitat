@@ -39,7 +39,7 @@ __all__ = [
 # --- ENVIRONMENT AND OPERATING SYSTEM CHECKS ---
 def on_termux() -> bool:
     """
-    Detect if running in Termux environment on Android, 
+    Detect if running in Termux environment on Android,
     based on Termux-specific environmental variables.
     """
 
@@ -58,7 +58,7 @@ def on_termux() -> bool:
     if os.environ.get("HOME", default="").startswith(termux_path_prefix + "/home"):
         return True
 
-    # Code insight: The os.environ.get command returns the supplied default if 
+    # Code insight: The os.environ.get command returns the supplied default if
     # the key is not found.
     #   None is retured if a default is not speficied.
 
@@ -134,7 +134,7 @@ def on_wsl():
 
     # --- Check kernel info for 'microsoft' or 'wsl' string (Fallback)
     # False negative risk:
-    # Custom kernels, future Windows versions, or minimal WSL distros may 
+    # Custom kernels, future Windows versions, or minimal WSL distros may
     # omit 'microsoft' in strings.
     # False negative likelihood: Very low to moderate.
     try:
@@ -150,13 +150,13 @@ def on_wsl():
     # Check for WSL-specific mounts (fallback)
     """
     /proc/sys/kernel/osrelease
-    Purpose: Contains the kernel release string. In WSL, 
+    Purpose: Contains the kernel release string. In WSL,
     it usually contains "microsoft" (WSL2) or "microsoft-standard" (WSL1).
-    Very reliable for detecting WSL1 and WSL2 unless someone 
+    Very reliable for detecting WSL1 and WSL2 unless someone
     compiled a custom kernel and removed the microsoft string.
 
     False negative risk:
-    If /proc/sys/kernel/osrelease cannot be read due 
+    If /proc/sys/kernel/osrelease cannot be read due
     to permissions, a containerized WSL distro, or some sandboxed environment.
     # False negative likelihood: Very low.
     """
@@ -192,10 +192,10 @@ def on_pydroid():
 def on_chromeos_crostini() -> bool:
     """
     Detects if running within a Crostini Linux container on ChromeOS.
-    Checks for the Sommelier compositor and ChromeOS-specific mount 
+    Checks for the Sommelier compositor and ChromeOS-specific mount
     points.
     """
-    # 1. Sommelier handles Wayland/X11 bridging from the container to 
+    # 1. Sommelier handles Wayland/X11 bridging from the container to
     # ChromeOS.
     # These variables are injected by the ChromeOS guest environment.
     if "SOMMELIER_VERSION" in os.environ or "SOMMELIER_VM_IDENTIFIER" in os.environ:
@@ -236,7 +236,7 @@ def on_ish_alpine() -> bool:
 
     # On iSH, /etc/apk/ will exist. However, this is not unique to
     # iSH as standard Alpine Linux also has this directory.
-    # Therefore, we need an additional check to differentiate iSH from 
+    # Therefore, we need an additional check to differentiate iSH from
     # standard Alpine.
     # HIGHLY SPECIFIC iSH CHECK: Look for the unique /proc/ish/ directory.
     # This directory is created by the iSH pseudo-kernel and does not exist
@@ -250,12 +250,12 @@ def on_ish_alpine() -> bool:
 
 def in_repl() -> bool:
     """
-    Detects if the code is running in the Python interactive REPL 
+    Detects if the code is running in the Python interactive REPL
     (e.g., when 'python' is typed in a console).
 
-    This function specifically checks for the Python REPL by verifying the 
+    This function specifically checks for the Python REPL by verifying the
     presence of the interactive
-    prompt (`sys.ps1`). It returns False for other interactive terminal 
+    prompt (`sys.ps1`). It returns False for other interactive terminal
     scenarios, such as running a
     PyInstaller binary in a console.
 
@@ -278,7 +278,7 @@ def is_msix() -> bool:
     Returns:
         bool: True if running inside an MSIX/AppX package; False otherwise.
 
-    This function cannot be dual-use for introspection as well as checking 
+    This function cannot be dual-use for introspection as well as checking
     arbitrary paths.
     This function is only for introspection  and should accept no arguments.
     """
@@ -320,7 +320,7 @@ def is_msix() -> bool:
 
 
 def as_pyinstaller():
-    """Detects if the Python script is running as a 'frozen' in the course of 
+    """Detects if the Python script is running as a 'frozen' in the course of
     generating a PyInstaller binary executable."""
     # If the app is frozen AND has the PyInstaller-specific temporary folder path
     return as_frozen() and hasattr(sys, "_MEIPASS")
@@ -362,7 +362,7 @@ def interp_path(debug: bool = False) -> str:
         print_path: If True, prints the interpreter path to stdout.
 
     Returns:
-        str: The path to the Python interpreter binary, or an empty string if 
+        str: The path to the Python interpreter binary, or an empty string if
         unavailable.
     """
     path = sys.executable

@@ -137,7 +137,6 @@ def run_cli() -> None:
         report_path = Path(args.path) if args.path else None
         pyhabitat.report(path=report_path, debug=args.debug)
         return
-    
 
     if args.command:
         func = getattr(pyhabitat, args.command)

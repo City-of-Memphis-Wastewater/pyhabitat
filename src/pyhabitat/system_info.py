@@ -6,7 +6,7 @@ import platform
 from pathlib import Path
 
 try:
-    import distro  # external package, best for Linux detection, but pyhabitat doesnt use external packages
+    import distro  
 except ImportError:
     distro = None
 

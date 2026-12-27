@@ -70,7 +70,7 @@ def launch_browser_in_kivy(url: str) -> bool:
             Uri = autoclass("android.net.Uri")
 
             activity = PythonActivity.mActivity
-            intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            intent = Intent(Intent.ACTION_VIEW, Uri.parse(target_url))
             activity.startActivity(intent)
             return True
         except Exception as e:

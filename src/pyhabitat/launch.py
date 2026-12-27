@@ -179,10 +179,8 @@ def edit_textfile(path: Path | str | None = None, background: Optional[bool] = N
                 else:
                     # Absolute last resort
                     print(
-                        (
-                            f"\n[Error] No suitable editor (GUI or Terminal) found. "
-                            f"File saved at: {path}"
-                        )
+                        f"\n[Error] No suitable editor (GUI or Terminal) found. "
+                        f"File saved at: {path}"
                     )
 
         # --- Standard Desktop Linux ---
@@ -237,7 +235,10 @@ def edit_textfile(path: Path | str | None = None, background: Optional[bool] = N
                 else:
                     # Absolute last resort
                     print(
-                        f"\n[Error] No suitable editor (GUI or Terminal) found. File saved at: {path}"
+
+                            f"\n[Error] No suitable editor (GUI or Terminal) "
+                            f"found. File saved at: {path}"
+                            
                     )
 
         # --- macOS ---
@@ -265,11 +266,11 @@ def _run_dos2unix(path: Path | str | None = None):
     path = Path(path).resolve()
 
     try:
-        # We rely on shutil.which not being needed, 
+        # We rely on shutil.which not being needed,
         # as this is a robust built-in utility on most targets
-        # The command won't raise an exception unless the process 
+        # The command won't raise an exception unless the process
         # itself fails, not just if the utility isn't found.
-        # We also don't use check=True here to allow silent 
+        # We also don't use check=True here to allow silent
         # failure if the utility
         # is missing (e.g., minimalist Linux).
         subprocess.run(

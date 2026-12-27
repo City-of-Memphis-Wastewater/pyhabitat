@@ -43,8 +43,8 @@ def is_elf(
     suppress_debug: bool = False,
 ) -> bool:
     """
-    Checks if the currently 
-    running executable (sys.argv[0]) 
+    Checks if the currently
+    running executable (sys.argv[0])
     is a standalone PyInstaller-built ELF binary.
     """
     # If it's a pipx installation, it is not the monolithic binary we are
@@ -54,7 +54,7 @@ def is_elf(
         return False
 
     try:
-        # Check the magic number: The first four bytes 
+        # Check the magic number: The first four bytes
         # of an ELF file are 0x7f, 'E', 'L', 'F' (b'\x7fELF').
         # This is the most reliable way to determine if the executable is a native
         # binary wrapper (like PyInstaller's).
@@ -103,7 +103,7 @@ def is_windows_portable_executable(
     """
     Checks if the specified path or sys.argv[0] is a Windows Portable Executable (PE) binary.
     Windows Portable Executables include .exe, .dll, and other binaries.
-    The standard way to check for a PE is to look for the MZ magic number 
+    The standard way to check for a PE is to look for the MZ magic number
     at the very beginning of the file.
     """
     exec_path, is_valid = check_executable_path(exec_path, debug and not suppress_debug)
@@ -189,16 +189,12 @@ def is_pipx(
             logging.debug(f"PIPX_VENV_BASE: {pipx_venv_base_path}")
             is_in_pipx_venv_base = norm_interp_path.startswith(pipx_venv_base_str)
             logging.debug(
-                (
-                    f"Interpreter path resides somewhere within " 
-                    f"the pipx venv base hierarchy: {is_in_pipx_venv_base}"
-                )
+                f"Interpreter path resides somewhere within "
+                f"the pipx venv base hierarchy: {is_in_pipx_venv_base}"
             )
             logging.debug(
-                (
-                    f"This determines whether the current interpreter " 
-                    f"is managed by pipx: {is_in_pipx_venv_base}"
-                )
+                f"This determines whether the current interpreter "
+                f"is managed by pipx: {is_in_pipx_venv_base}"
             )
         if "pipx/venvs" in norm_exec_path or "pipx/venvs" in norm_interp_path:
             if debug:
@@ -362,7 +358,7 @@ def check_executable_path(
             if is_pipx(exec_path, debug):
                 if debug:
                     logging.debug(
-                        "check_executable_path() " \
+                        "check_executable_path() "
                         "returns (exec_path, False) // is_pipx(exec_path) is True"
                     )
                 return exec_path, False
@@ -377,7 +373,7 @@ def is_in_git_repo(path: str = ".") -> Optional[bool]:
         True: Confirmed inside a work tree.
         False: Confirmed NOT inside a work tree.
         None: Inconclusive (Git not installed, permission denied, etc.)
-    The exisiting use case is to check if the source code is running from within 
+    The exisiting use case is to check if the source code is running from within
     developer environment for a typical Python project.
 
     """
