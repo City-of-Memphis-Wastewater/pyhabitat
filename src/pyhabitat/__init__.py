@@ -1,7 +1,7 @@
 # src/pyhabitat/__init__.py
 
 from __future__ import annotations
-
+from typing import TYPE_CHECKING
 from ._version import __version__
 
 __all__ = [
@@ -68,6 +68,20 @@ __all__ = [
     "serve_file",
 ]
 
+if TYPE_CHECKING:
+    # for pyright
+    from .environment import (
+        on_termux,
+        # other environment exports
+    )
+    from .launch import (
+        show_system_explorer,
+        # other launch exports
+    )
+    from .web_check import (
+        # reporting exports
+        "web_browser_is_available
+    )
 
 _ENVIRONMENT_EXPORTS = {
     "on_termux",
