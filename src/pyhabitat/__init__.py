@@ -175,21 +175,6 @@ _ADAPTER_EXPORTS = {
     "is_android_kivy",
 }
 
-__all__ = sorted(
-    {
-        "__version__",
-        *_ENVIRONMENT_EXPORTS,
-        *_CONSOLE_EXPORTS,
-        *_GUI_EXPORTS,
-        *_WEB_CHECK,
-        *_FILE_CHARACTER_EXPORTS,
-        *_LAUNCH_EXPORTS,
-        *_WEB_EXPORTS,
-        *_ADAPTER_EXPORTS,
-        *_SINGLE_EXPORTS,
-    }
-)
-
 
 def __getattr__(name: str):
 

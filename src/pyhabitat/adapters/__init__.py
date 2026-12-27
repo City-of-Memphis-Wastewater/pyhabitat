@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-all = ["is_android_kivy"]
+__all__ = ["is_android_kivy"]
 _KIVY_EXPORTS = {
     "is_android_kivy",
 }

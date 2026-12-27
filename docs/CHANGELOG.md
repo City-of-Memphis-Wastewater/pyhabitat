@@ -6,6 +6,12 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 
 ---
 
+## [1.3.18] - 2026-12-27 
+### Changed:
+- Remove duplicate __all__ definiton
+
+---
+
 ## [1.3.17] - 2026-12-26 
 ### Changed:
 - Update signature of show_system_explorer(), with path arg.
