@@ -1,6 +1,7 @@
 # src/pyhabitat/environment.py
-from __future__ import \
-    annotations  # Delays annotation evaluation, allowing modern 3.10+ type syntax and forward references in older Python versions 3.8 and 3.9
+# Delays annotation evaluation, allowing modern 3.10+ type syntax and
+# forward references in older Python versions 3.8 and 3.9
+from __future__ import annotations
 
 import logging
 import os
@@ -145,8 +146,8 @@ def on_wsl():
     /proc/sys/kernel/osrelease
     Purpose: Contains the kernel release string. In WSL, it usually contains "microsoft" (WSL2) or "microsoft-standard" (WSL1).
     Very reliable for detecting WSL1 and WSL2 unless someone compiled a custom kernel and removed the microsoft string.
-    
-    False negative risk: 
+
+    False negative risk:
     If /proc/sys/kernel/osrelease cannot be read due to permissions, a containerized WSL distro, or some sandboxed environment.
     # False negative likelihood: Very low.
     """
@@ -162,7 +163,7 @@ def on_wsl():
     try:
         if "microsoft" in platform.uname().release.lower():
             return True
-    except:
+    except Exception:
         pass
     return False
 

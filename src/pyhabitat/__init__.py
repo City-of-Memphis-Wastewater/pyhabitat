@@ -71,18 +71,36 @@ __all__ = [
 ]
 
 if TYPE_CHECKING:
-    from .environment import (as_frozen, as_pyinstaller, get_interp_shebang,
-                              in_repl, interp_path, is_msix, on_android,
-                              on_chromeos_crostini, on_freebsd, on_ish_alpine,
-                              on_linux, on_macos, on_pydroid, on_termux,
-                              on_windows, on_wsl)
-    from .file_character import (check_executable_path, is_elf, is_in_git_repo,
-                                 is_macos_executable, is_pipx,
-                                 is_python_script, is_pyz,
-                                 is_windows_portable_executable,
-                                 read_magic_bytes)
-    from .launch import (edit_textfile, launch_file, open_with_thunar,
-                         show_system_explorer)
+    from .environment import (
+        as_frozen,
+        as_pyinstaller,
+        get_interp_shebang,
+        in_repl,
+        interp_path,
+        is_msix,
+        on_android,
+        on_chromeos_crostini,
+        on_freebsd,
+        on_ish_alpine,
+        on_linux,
+        on_macos,
+        on_pydroid,
+        on_termux,
+        on_windows,
+        on_wsl,
+    )
+    from .file_character import (
+        check_executable_path,
+        is_elf,
+        is_in_git_repo,
+        is_macos_executable,
+        is_pipx,
+        is_python_script,
+        is_pyz,
+        is_windows_portable_executable,
+        read_magic_bytes,
+    )
+    from .launch import edit_textfile, launch_file, open_with_thunar, show_system_explorer
 
 _ENVIRONMENT_EXPORTS = {
     "on_termux",

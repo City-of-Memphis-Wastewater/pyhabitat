@@ -24,17 +24,11 @@ def run_cli() -> None:
     parser = argparse.ArgumentParser(
         description="PyHabitat: Python environment and build introspection"
     )
-    parser.add_argument(
-        "-v", "--version", action="version", version=f"PyHabitat {current_version}"
-    )
+    parser.add_argument("-v", "--version", action="version", version=f"PyHabitat {current_version}")
 
-    parser.add_argument(
-        "--debug", action="store_true", help="Enable global verbose debug logging"
-    )
+    parser.add_argument("--debug", action="store_true", help="Enable global verbose debug logging")
 
-    parser.add_argument(
-        "--info", action="store_true", help="Enable informative status logging"
-    )
+    parser.add_argument("--info", action="store_true", help="Enable informative status logging")
 
     parser.add_argument(
         "--clear-cache",
@@ -149,7 +143,7 @@ def run_cli() -> None:
     if args.command:
         func = getattr(pyhabitat, args.command)
         kwargs = {}
-        
+
         # Build kwargs based on what the parsed subcommand provides
         try:
             sig = inspect.signature(func)
@@ -173,11 +167,11 @@ def run_cli() -> None:
                         f"Provide one using '--path <target_path>'."
                     )
                     sys.exit(1)
-            
+
         if hasattr(args, "debug") and args.debug and "debug" in params:
             kwargs["debug"] = True
         # ---
-        
+
         try:
             result = func(**kwargs)
             if result is not None:

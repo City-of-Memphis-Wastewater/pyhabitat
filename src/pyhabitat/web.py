@@ -62,9 +62,7 @@ __all__ = [
 # ----------------------------------------------------------------------
 # Port utilities
 # ----------------------------------------------------------------------
-def find_open_port(
-    start_port: int = 0, host: str = "127.0.0.1", max_attempts: int = 100
-) -> int:
+def find_open_port(start_port: int = 0, host: str = "127.0.0.1", max_attempts: int = 100) -> int:
     """
     Return an available TCP port, searching upward defensively if contested.
 

@@ -16,9 +16,17 @@ except ImportError:
     msvcrt = None
 
 from .console import interactive_terminal_is_available
-from .environment import (in_repl, is_msix, on_chromeos_crostini,
-                          on_ish_alpine, on_linux, on_macos, on_termux,
-                          on_windows, on_wsl)
+from .environment import (
+    in_repl,
+    is_msix,
+    on_chromeos_crostini,
+    on_ish_alpine,
+    on_linux,
+    on_macos,
+    on_termux,
+    on_windows,
+    on_wsl,
+)
 from .web import browse_directory
 
 logger = logging.getLogger(__name__)
@@ -33,9 +41,7 @@ __all__ = [
 # --- LAUNCH MECHANISMS BASED ON ENVIRONMENT ---
 
 
-def edit_textfile(
-    path: Path | str | None = None, background: Optional[bool] = None
-) -> None:
+def edit_textfile(path: Path | str | None = None, background: Optional[bool] = None) -> None:
     """
     Opens a file with the environment's default application.
 
@@ -161,11 +167,11 @@ def edit_textfile(
                 # This MUST be blocking (subprocess.run) to work in a TTY/REPL context.
                 # We don't spawn a new window to avoid environmental/SSH crashes.
                 if shutil.which("nano"):
-                    # If we are in a GUI, the user might need to look at the terminal they launched from
+                    # If we are in a GUI, the user might need to look at the terminal they
+                    # launched from
                     if is_async:
-                        print(
-                            f"\n[Note] No GUI editor found. Opening {path.name} in nano within the terminal."
-                        )
+                        print(f"\n[Note] No GUI editor found. Opening {
+                            path.name} in nano within the terminal.")
 
                     subprocess.run(["nano", str(path)])
                     success = True
@@ -185,7 +191,9 @@ def edit_textfile(
             try:
                 # capture_output=True keeps the 'no mailcap rules' error out of the user's console
                 subprocess.run(["xdg-open", str(path)], check=True, capture_output=True)
-                # xdg open is non ideal for editing if it shows the web viewer, which happens to me in wsl; can i first access for which program will be used by WSL? maybe cache it and then alter it for repeat runs.
+                # xdg open is non ideal for editing if it shows the web viewer, which
+                # happens to me in wsl; can i first access for which program will be used
+                # by WSL? maybe cache it and then alter it for repeat runs.
                 success = True
             except subprocess.CalledProcessError:
                 pass
@@ -209,11 +217,11 @@ def edit_textfile(
                 # This MUST be blocking (subprocess.run) to work in a TTY/REPL context.
                 # We don't spawn a new window to avoid environmental/SSH crashes.
                 if shutil.which("nano"):
-                    # If we are in a GUI, the user might need to look at the terminal they launched from
+                    # If we are in a GUI, the user might need to look at the terminal they
+                    # launched from
                     if is_async:
-                        print(
-                            f"\n[Note] No GUI editor found. Opening {path.name} in nano within the terminal."
-                        )
+                        print(f"\n[Note] No GUI editor found. Opening {
+                            path.name} in nano within the terminal.")
 
                     subprocess.run(["nano", str(path)])
                     success = True
@@ -250,7 +258,8 @@ def _run_dos2unix(path: Path | str | None = None):
     try:
         # We rely on shutil.which not being needed, as this is a robust built-in utility on most targets
         # The command won't raise an exception unless the process itself fails, not just if the utility isn't found.
-        # We also don't use check=True here to allow silent failure if the utility is missing (e.g., minimalist Linux).
+        # We also don't use check=True here to allow silent failure if the utility
+        # is missing (e.g., minimalist Linux).
         subprocess.run(
             ["dos2unix", str(path)],
             stdout=subprocess.DEVNULL,
@@ -284,9 +293,7 @@ def send_file_path_to_windows_explorer_on_wsl(path: str | Path) -> None:
         possible_explorer = Path("/mnt/c/Windows/explorer.exe")
         if possible_explorer.exists():
             explorer_cmd = str(possible_explorer)
-    subprocess.Popen(
-        [explorer_cmd, win_path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
-    )
+    subprocess.Popen([explorer_cmd, win_path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def show_system_explorer(
@@ -341,9 +348,7 @@ def show_system_explorer(
             return
 
         elif on_chromeos_crostini():
-            _use_thunar_on_crostini = os.environ.get(
-                "PYHABITAT_USE_THUNAR_ON_CROSTINI", None
-            )
+            _use_thunar_on_crostini = os.environ.get("PYHABITAT_USE_THUNAR_ON_CROSTINI", None)
             if _use_thunar_on_crostini in ("1", "true", "on"):
                 open_with_thunar(path)
             else:
@@ -375,15 +380,11 @@ def open_with_thunar(path: str | Path):
             subprocess.run(["sudo", "apt-get", "install", "-y", "thunar"], check=True)
             print("Thunar installed successfully.")
         except subprocess.CalledProcessError:
-            print(
-                "Failed to install Thunar. Please install manually: sudo apt install thunar"
-            )
+            print("Failed to install Thunar. Please install manually: sudo apt install thunar")
             return
 
     # Open the directory
-    subprocess.Popen(
-        ["thunar", path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
-    )
+    subprocess.Popen(["thunar", path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 # -----
@@ -413,18 +414,14 @@ def launch_file(path: Path | str) -> None:
 
     # 3. macOS Experience
     if on_macos() or sys.platform == "darwin":
-        subprocess.Popen(
-            ["open", str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
-        )
+        subprocess.Popen(["open", str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return
 
     # 4. Android (Termux)
     if on_termux():
         # Fallback to xdg-open if termux-open isn't in path for some reason
         cmd = "termux-open" if shutil.which("termux-open") else "xdg-open"
-        subprocess.Popen(
-            [cmd, str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
-        )
+        subprocess.Popen([cmd, str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return
 
     # 5. Standard Linux Desktop Fallback

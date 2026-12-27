@@ -41,8 +41,6 @@ keywords = [
     "environment",
     "platform-detection",
     "os-detection",
-    "container",
-    "docker",
     "wsl",
     "termux",
     "unix",
@@ -65,6 +63,7 @@ build = [
     "wheel",
 ]
 dev = [
+    "autopep8>=1.5.7",
     "black>=23.3.0",
     "flake8>=3.9.2",
     "isort>=5.11.5",
@@ -96,3 +95,11 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.dynamic]
 version = {file = "src/pyhabitat/VERSION"}
+
+[tool.black]
+line-length = 100
+target-version = ["py37"]
+
+[tool.isort]
+profile = "black"
+line_length = 100

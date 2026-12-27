@@ -1,14 +1,17 @@
 # src/pyhabitat/environment.py
-from __future__ import \
-    annotations  # Delays annotation evaluation, allowing modern 3.10+ type syntax and forward references in older Python versions 3.8 and 3.9
+# Delays annotation evaluation, allowing modern 3.10+ type syntax and
+# forward references in older Python versions 3.8 and 3.9
+from __future__ import annotations
 
 # import io
 import logging
 import os
+
 # import platform
 # import shutil
 import subprocess
 import sys
+
 # import webbrowser
 import zipfile
 from pathlib import Path
@@ -47,7 +50,8 @@ def is_elf(
 
     try:
         # Check the magic number: The first four bytes of an ELF file are 0x7f, 'E', 'L', 'F' (b'\x7fELF').
-        # This is the most reliable way to determine if the executable is a native binary wrapper (like PyInstaller's).
+        # This is the most reliable way to determine if the executable is a native
+        # binary wrapper (like PyInstaller's).
         magic_bytes = read_magic_bytes(exec_path, 4, debug and not suppress_debug)
         if magic_bytes is None:
             return False
@@ -305,9 +309,7 @@ def _check_if_zip(path: Path | str | None) -> bool:
 
 def check_executable_path(
     exec_path: Path | str | None, debug: bool = False, check_pipx: bool = True
-) -> tuple[
-    Path | None, bool
-]:  # compensate with __future__, may cause type checker issues
+) -> tuple[Path | None, bool]:  # compensate with __future__, may cause type checker issues
     """
     Helper function to resolve an executable path and perform common checks.
 
@@ -318,9 +320,7 @@ def check_executable_path(
     """
     # 1. Determine path
     if exec_path is None:
-        exec_path = (
-            Path(sys.argv[0]).resolve() if sys.argv[0] and sys.argv[0] != "-c" else None
-        )
+        exec_path = Path(sys.argv[0]).resolve() if sys.argv[0] and sys.argv[0] != "-c" else None
     else:
         exec_path = Path(exec_path).resolve()
 
@@ -330,9 +330,7 @@ def check_executable_path(
     # 2. Handle missing path
     if exec_path is None:
         if debug:
-            logging.debug(
-                "check_executable_path() returns (None, False) // exec_path is None"
-            )
+            logging.debug("check_executable_path() returns (None, False) // exec_path is None")
         return None, False
 
     # 3. Ensure path actually exists and is a file

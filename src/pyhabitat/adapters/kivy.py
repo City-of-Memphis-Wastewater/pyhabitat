@@ -55,9 +55,7 @@ def launch_browser_in_kivy(url: str) -> bool:
         bool: True if the JNI Intent was successfully dispatched, False otherwise.
     """
     if not is_android_kivy_activity_active():
-        logger.debug(
-            "Cannot launch browser in Kivy: Android PythonActivity context is inactive."
-        )
+        logger.debug("Cannot launch browser in Kivy: Android PythonActivity context is inactive.")
         return False
 
     # Ensure URL contains a scheme so Android Uri.parse handles it properly

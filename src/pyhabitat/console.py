@@ -72,11 +72,7 @@ def is_likely_ci_or_non_interactive() -> bool:
     #    - cgroup-based (more reliable in modern Docker / containerd / podman)
     try:
         with open("/proc/1/cgroup", "r") as f:
-            if (
-                "docker" in f.read()
-                or "kubepods" in f.read()
-                or "containerd" in f.read()
-            ):
+            if "docker" in f.read() or "kubepods" in f.read() or "containerd" in f.read():
                 return True
     except Exception:
         pass  # ignore if /proc not available (e.g. non-Linux)
@@ -108,7 +104,8 @@ def interactive_terminal_is_available():
     """
 
     # --- 1. Edge Case/Known Environment Check ---
-    # Address walmart demo unit edge case, fast check, though this might hamstring othwrwise successful processes
+    # Address walmart demo unit edge case, fast check, though this might
+    # hamstring othwrwise successful processes
     if user_darrin_deyoung():
         return False
 
