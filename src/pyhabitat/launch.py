@@ -235,10 +235,8 @@ def edit_textfile(path: Path | str | None = None, background: Optional[bool] = N
                 else:
                     # Absolute last resort
                     print(
-
-                            f"\n[Error] No suitable editor (GUI or Terminal) "
-                            f"found. File saved at: {path}"
-                            
+                        f"\n[Error] No suitable editor (GUI or Terminal) "
+                        f"found. File saved at: {path}"
                     )
 
         # --- macOS ---

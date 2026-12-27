@@ -6,7 +6,7 @@ import platform
 from pathlib import Path
 
 try:
-    import distro  
+    import distro
 except ImportError:
     distro = None
 
