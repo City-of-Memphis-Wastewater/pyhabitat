@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import json
 import os
-import subprocess
-import sys
+# import subprocess
+# import sys
 from pathlib import Path
 
 PID_FILE = Path.home() / ".cache/pyhabitat/servedirs.json"

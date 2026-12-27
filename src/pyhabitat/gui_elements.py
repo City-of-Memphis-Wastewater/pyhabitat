@@ -21,7 +21,6 @@ __all__ = [
     "matplotlib_is_available_for_gui_plotting",
     "matplotlib_is_available_for_headless_image_export",
     "tkinter_is_available",
-    "web_browser_is_available",
     "AppMode",
     "probe_app_mode_mgu",
 ]
@@ -108,7 +107,7 @@ def matplotlib_is_available_for_headless_image_export():
         plt.close(fig)
         return True
 
-    except Exception as e:
+    except Exception:
         return False
     finally:
         # guarantee no figures leak

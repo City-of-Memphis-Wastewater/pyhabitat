@@ -9,7 +9,6 @@ import sys
 from pathlib import Path
 from typing import Optional, Union
 
-logger = logging.getLogger(__name__)
 # On Windows, we need the msvcrt module for non-blocking I/O
 try:
     import msvcrt
@@ -21,6 +20,8 @@ from .environment import (in_repl, is_msix, on_chromeos_crostini,
                           on_ish_alpine, on_linux, on_macos, on_termux,
                           on_windows, on_wsl)
 from .web import browse_directory
+
+logger = logging.getLogger(__name__)
 
 __all__ = [
     "edit_textfile",

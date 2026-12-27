@@ -2,14 +2,14 @@
 from __future__ import \
     annotations  # Delays annotation evaluation, allowing modern 3.10+ type syntax and forward references in older Python versions 3.8 and 3.9
 
-import io
+# import io
 import logging
 import os
-import platform
-import shutil
+# import platform
+# import shutil
 import subprocess
 import sys
-import webbrowser
+# import webbrowser
 import zipfile
 from pathlib import Path
 from typing import Optional
@@ -381,7 +381,7 @@ def is_in_git_repo(path: str = ".") -> Optional[bool]:
         )
         return result.stdout.strip() == "true"
 
-    except subprocess.CalledProcessError as e:
+    except subprocess.CalledProcessError:
         # Git is installed, and it explicitly said "No" (exit code 128)
         # or we are in a subfolder that isn't a repo.
         return False

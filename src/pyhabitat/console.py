@@ -15,7 +15,8 @@ __all__ = [
     "interactive_terminal_is_available",
     "user_darrin_deyoung",
     "is_running_in_uvicorn",
-    "can_spawn_shell" "safe_notify",
+    "can_spawn_shell",
+    "safe_notify",
 ]
 
 
