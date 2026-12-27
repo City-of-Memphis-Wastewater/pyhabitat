@@ -6,69 +6,6 @@ from typing import TYPE_CHECKING
 
 from ._version import __version__
 
-__all__ = [
-    "__version__",
-    # environment
-    "on_termux",
-    "on_freebsd",
-    "on_linux",
-    "on_pydroid",
-    "on_android",
-    "on_windows",
-    "on_wsl",
-    "on_macos",
-    "on_chromeos_crostini",
-    "on_ish_alpine",
-    "as_pyinstaller",
-    "as_frozen",
-    "is_msix",
-    "in_repl",
-    "interp_path",
-    "get_interp_shebang",
-    # console
-    "is_likely_ci_or_non_interactive",
-    "interactive_terminal_is_available",
-    "can_spawn_shell",
-    "user_darrin_deyoung",
-    "is_running_in_uvicorn",
-    "can_spawn_shell_lite",
-    "safe_notify",
-    # gui_elements
-    "matplotlib_is_available_for_gui_plotting",
-    "matplotlib_is_available_for_headless_image_export",
-    "tkinter_is_available",
-    "AppMode",
-    "probe_app_mode_mgu",
-    # web_check
-    "web_browser_is_available",
-    # file_character
-    "is_elf",
-    "is_pyz",
-    "is_windows_portable_executable",
-    "is_macos_executable",
-    "is_pipx",
-    "is_python_script",
-    "is_in_git_repo",
-    "read_magic_bytes",
-    "check_executable_path",
-    # system_info
-    "SystemInfo",
-    # reporting
-    "report",
-    # launch
-    "edit_textfile",
-    "show_system_explorer",
-    "launch_file",
-    "open_with_thunar",
-    # web
-    "launch_browser_after_http_poll",
-    "launch_browser_now",
-    "find_open_port",
-    "browse_directory",
-    "serve_directory",
-    "serve_file",
-]
-
 if TYPE_CHECKING:
     from .environment import (
         on_termux,
@@ -177,6 +114,25 @@ _WEB_EXPORTS = {
     "serve_file",
 }
 
+_ADAPTER_EXPORTS = {
+    "is_android_kivy",
+}
+
+__all__ = sorted(
+    {
+        "__version__",
+        *_ENVIRONMENT_EXPORTS,
+        *_CONSOLE_EXPORTS,
+        *_GUI_EXPORTS,
+        *_WEB_CHECK,
+        *_FILE_CHARACTER_EXPORTS,
+        *_LAUNCH_EXPORTS,
+        *_WEB_EXPORTS,
+        *_ADAPTER_EXPORTS,
+        *_SINGLE_EXPORTS,
+    }
+)
+
 def __getattr__(name: str):
 
     if name in _ENVIRONMENT_EXPORTS:
@@ -223,6 +179,11 @@ def __getattr__(name: str):
         from . import web
 
         value = getattr(web, name)
+
+    elif name in _ADAPTER_EXPORTS:
+        from . import adapters
+
+        value = getattr(adapters, name)
 
     else:
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")

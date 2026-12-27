@@ -10,8 +10,8 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 ### Changed:
 - Update signature of show_system_explorer(), with path arg.
 - Expose TYPE_CHECKING in __init__.py
-- linting with pyright.
- 
+- __all__ in __init__.py uses DRY consumption of other lists.
+
 ---
 
 ## [1.3.16] - 2026-09-25 
