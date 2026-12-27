@@ -11,6 +11,7 @@ The format is (read: strives to be) based on [Keep a Changelog](https://keepacha
 - Update signature of show_system_explorer(), with path arg.
 - Expose TYPE_CHECKING in __init__.py
 - linting with pyright.
+- kivy support removed
  
 ---
 

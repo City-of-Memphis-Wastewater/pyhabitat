@@ -6,7 +6,6 @@ import logging
 import shutil
 import webbrowser
 
-from .adapters.kivy import is_android_kivy_activity_active
 from .environment import on_linux, on_macos, on_termux, on_windows, on_wsl
 
 logger = logging.getLogger(__name__)
@@ -18,9 +17,6 @@ __all__ = [
 
 def web_browser_is_available() -> bool:
     """Check if a web browser can be launched in the current environment."""
-    if is_android_kivy_activity_active():
-        return True
-
     # Termux on Android
     if on_termux() and shutil.which("termux-open-url"):
         return True
