@@ -136,7 +136,6 @@ def run_cli() -> None:
 
     args = parser.parse_args()
     # Initialize the zero-dep logging setup
-    from .logging_setup import configure_logging
 
     configure_logging(debug=args.debug, info=args.info)
 
