@@ -478,7 +478,6 @@ def shutdown_server():
 
 
 def wait_for_server_shutdown():
-    global _server
 
     if _server is None:
         return
