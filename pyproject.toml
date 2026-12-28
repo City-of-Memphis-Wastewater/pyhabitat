@@ -114,3 +114,11 @@ docstring-code-format = true
 
 [tool.ruff.lint]
 extend-select = ["E501"]
+
+
+[tool.pyright]
+include = ["src"]
+typeCheckingMode = "standard"
+pythonVersion = "3.7"
+venvPath = "."
+venv = ".venv"
